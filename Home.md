@@ -101,7 +101,7 @@ Switch Statements
 ### Reasons: 
 * The `_extract_attribute_data_types()` method contains a long 'elif' statement. This falls into the 'Switch Statements'smell
 * There are no switch statements in Python but long 'elifs' are the equivalent and considered to not be good OOP practice
-* Switch (elifs) can introduce complications and can grow unwieldy over time, becoming unable to be maintained.
+* Switch (elifs) can introduce complications and can grow unwieldy over time, becoming hard to be maintained.
 * This particular 'elif' does has the potential to grow very large as the program becomes more sophisticated and requires more items to be searched for
 ### Refactoring strategies/ approaches
 I have listed the approaches that were experimented with:
