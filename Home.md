@@ -3,7 +3,7 @@
 ### Code Smell Name: 
 Long Method
 ### Location:
-umlify2 > Extractor.py > Class name – Extractor() > Method name - _data_extraction() > Lines 48 - 84 
+Extractor.py > Class name – Extractor() > Method name - _data_extraction() > Lines 48 - 84 
 ### Reasons: 
 * Longer than the recommended 10 lines – It has 36 lines
 * Code grew in length as more and more search features were added. 
@@ -34,7 +34,7 @@ In order to reduce the size of the method I will be using;
 ### Name:
 Large Class
 ### Location:
-umlify2 > Extractor.py > Class name – Extractor() > Lines 17 - 175 
+Extractor.py > Class name – Extractor() > Lines 17 - 175 
 ### Reasons: 
 * The Extractor class is currently a lengthy class with 11 methods 
 * The number of methods will increase once the method extraction for bad smell one is completed
@@ -63,22 +63,48 @@ umlify2 > Extractor.py > Class name – Extractor() > Lines 17 - 175
    * `_extract_defaults_data_types()`
    * `_extract_attribute_defaults()`
    * `_extract_attribute_data_types()`
-   
+
+As can be seen the class, as well as being large, does not have single-responsibility. There are two clear purposes to the class. In particular the search aspect would likely be enlarged as the program becomes more sophisticated, thus adding to the class size, complexity and chance of breaking the collation side. Extracting a class from the existing Extractor class will increase its robustness.Therefore using the Extract Class refactoring method I will be extracting at least one class form the original based on the text search methods.
 
 ### Result
+Upon examining the extraction methods that I wished to put into another class I decided that there were actually three different viable classes that could be made, each with a single search focus. These were:
+* A class to search specifically for class, function and attribute names. The returned values for these were all the same type (list) and along with their similar functionality it made sense to group them together. The class created was **ClassParameterSearch** 
+* A class to search for and extract any parent class name(s) that an object may have. The class created was **ParentExtraction**
+* A class to search for and extract attribute defaults and data types. The class created was **AttributeDefaultsSearch**
+
+As can be seen these all have single responsibility and encapsulate methods that work on one type of data.
+
+Creating these classes did have the side effect of creating a new bad smell - "Duplicate Code".    
+
+
+
 
 ## 3.	Bad Smell Three
 ### Name:
 Switch Statements
-### Location: umlify2 > Extractor.py > Class name – Extractor() > Method name - _data_extraction() > Lines 48 - 84 
+### Location: Extractor.py > Class name – Extractor() > Method name - _data_extraction() > Lines 48 - 84 
 ### Reasons: 
 
 ### Refactoring strategies/ approaches
 ### Result
 
 
+
 ## 4.	Bad Smell Four –
 
 ### Name:
 Duplicate Code
+
+### Location:
+* `class_parameter_search.py` > Class name – ClassParameterSearch() > Method name - `_regex_search()` > Lines 19 - 23 
+* `parent_extraction.py` > Class name – ParentExtraction() > Method name - `_regex_search()` > Lines 19 - 22
+* `attribute_default_search.py` > Class name – AttributeDefaultsSearch() > Method name - `_regex_search()` > Lines 11 - 15
+### Reasons:
+* In the original Extractor class there was one instance of `_regex_search()` which served all search functions within that method. 
+*   
+
+### Refactoring strategies/ approaches
+* **Extract Superclass**: In order remove duplication of the regex search code that is common to all three classes it will be necessary to use the Extract Superclass refactoring technique. I will great a super class that will contain the `_regex_search()` method. All three search classes will inherit from this and therefore have access to it
+### Result
+
 
