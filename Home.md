@@ -12,9 +12,12 @@ umlify2 > Extractor.py > Class name – Extractor() > Method name - _data_extrac
 * Because the code is complicated to follow due to its length it is going to be the hardest to maintain and the most susceptible to having errors introduced into it. It is a critical part of the extractor feature so should something go wrong the result is fatal for module. It is therefore the worst of the three smells I have identified.
 ### Refactoring strategies/ approaches
 In order to reduce the size of the method I will be using;
-* Extract methods:
-* Decompose conditional:
-* Replace Method with Method Object:
+* Extract methods: I have identified 5 areas within the  _data_extraction() code that would benefit from being extracted out as methods thus reducing the original method size. These are:
+  * Lines 51-53. This area provides functionality to search a line of text and extract class, function and attribute names. It then gives feedback as to which has been found
+  * Lines 55 - 56. This provides functionality that creates a Component object and names it as the discovered class name
+  * Lines 57 - 65. This area provides the ability to search for object parent names and also creates a new stub object where a parent class is not known to the program.
+  * Lines 67 - 74. Functionality to place a function name into the correct component object and also error capture if that component object has not been created yet
+  * Lines 76 - 84  Functionality to place a attribute name, type and default value into the correct component object and also error capture if that component object has not been created yet 
 ### Result:
 * As a result of refactoring the _data_extraction method within the Extractor class I was able to reduce the size of that method from 36 to 11 lines. A considerable reduction
 
