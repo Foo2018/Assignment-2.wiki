@@ -74,12 +74,26 @@ Upon examining the extraction methods that I wished to put into another class I 
 
 As can be seen these all have single responsibility and encapsulate methods that work on one type of data.
 
-Creating these classes did have the side effect of creating a new bad smell - "Duplicate Code".    
-
-
-
+Creating these classes did have the side effect of creating a new bad smell - "Duplicate Code".   
 
 ## 3.	Bad Smell Three
+### Name:
+Duplicate Code
+### Location:
+* `class_parameter_search.py` > Class name – ClassParameterSearch() > Method name - `_regex_search()` > Lines 19 - 23 
+* `parent_extraction.py` > Class name – ParentExtraction() > Method name - `_regex_search()` > Lines 19 - 22
+* `attribute_default_search.py` > Class name – AttributeDefaultsSearch() > Method name - `_regex_search()` > Lines 11 - 15
+### Reasons:
+* In the original Extractor class there was one instance of `_regex_search()` which served all search functions within that method. 
+* Once the Extractor class was devolved into three extra classes the `_regex_search()`method had to be included in each class in order for the encapsulated methods to work.
+* After reviewing the code some time after it had been written it was established that although there were now slight variations in the `_regex_search()` method that they were effectively the same code.
+* Having a method that either repeats itself exactly or similarly over several classes makes maintainability and robustness an issue. If a change were to be made in how the search was undertaken or what parameters the method takes in then it would require another smell, 'Shotgun Surgery' to fix it. This, therefore, is why this is my third most important smell 
+### Refactoring strategies/ approaches
+* **Extract Superclass**: In order remove duplication of the regex search code that is common to all three classes it will be necessary to use the Extract Superclass refactoring technique. I will great a super class that will contain the `_regex_search()` method. All three search classes will inherit from this and therefore have access to it. 
+### Result
+I have created a super class using a Python abstract class. It is called **SearchAbstract**. The super class name and functionality fits nicely with the three sub-classes. It allows for further shared methods to be easily added to the search group of classes if needed in the future.  This class does not have to be instantiated in order to function. I have placed the `_regex_search()` method within this class. As mentioned previously the `_regex_search()` method varied slightly in the ParentExtraction class. I considered that it was appropriate and worthwhile to change the ParentExtraction code to fit a more generic version of the `_regex_search()` method thus allowing use of it in the super class. This refactoring has been very successful and allows for easy expansion of the code and more search classes to be added on whilst maintaining the robustness of the program  
+
+## 4.	Bad Smell Four
 ### Name:
 Switch Statements
 ### Location: Extractor.py > Class name – Extractor() > Method name - _data_extraction() > Lines 48 - 84 
@@ -88,23 +102,5 @@ Switch Statements
 ### Refactoring strategies/ approaches
 ### Result
 
-
-
-## 4.	Bad Smell Four –
-
-### Name:
-Duplicate Code
-
-### Location:
-* `class_parameter_search.py` > Class name – ClassParameterSearch() > Method name - `_regex_search()` > Lines 19 - 23 
-* `parent_extraction.py` > Class name – ParentExtraction() > Method name - `_regex_search()` > Lines 19 - 22
-* `attribute_default_search.py` > Class name – AttributeDefaultsSearch() > Method name - `_regex_search()` > Lines 11 - 15
-### Reasons:
-* In the original Extractor class there was one instance of `_regex_search()` which served all search functions within that method. 
-*   
-
-### Refactoring strategies/ approaches
-* **Extract Superclass**: In order remove duplication of the regex search code that is common to all three classes it will be necessary to use the Extract Superclass refactoring technique. I will great a super class that will contain the `_regex_search()` method. All three search classes will inherit from this and therefore have access to it
-### Result
 
 
