@@ -5,12 +5,12 @@ Long Method
 ### Location:
 umlify2 > Extractor.py > Class name – Extractor() > Method name - _data_extraction() > Lines 48 - 84 
 ### Reasons: 
-•	Longer than the recommended 10 lines – It has 36 lines
-•	Code grew in length as more and more search features were added. 
-•	The code is hard to follow as there are a number of ‘if’ and ‘elif’ statements each of which has a separate purpose
-•	It will be much easier to read the method code and follow what it is doing with properly named methods, broken down into smaller chunks
-•	Because the code is complicated to follow due to its length it is going to be the hardest to maintain and the most susceptible to having errors introduced into it. It is a critical part of the extractor feature so should something go wrong the result is fatal for module. It is therefore the worst of the three smells I have identified.
-Refactoring strategies/ approaches
+* Longer than the recommended 10 lines – It has 36 lines
+* Code grew in length as more and more search features were added. 
+* The code is hard to follow as there are a number of ‘if’ and ‘elif’ statements each of which has a separate purpose
+* It will be much easier to read the method code and follow what it is doing with properly named methods, broken down into smaller chunks
+* Because the code is complicated to follow due to its length it is going to be the hardest to maintain and the most susceptible to having errors introduced into it. It is a critical part of the extractor feature so should something go wrong the result is fatal for module. It is therefore the worst of the three smells I have identified.
+### Refactoring strategies/ approaches
 In order to reduce the size of the method I will be using;
 •	Extract methods:
 •	Decompose conditional:
